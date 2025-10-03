@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{dashboard/layout}"
+>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <!-- Header End -->
+    <div class="container mt-5">
+        <form method="post">
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input th:value="${vacancy.title}" type="text" class="form-control" id="title" name="title" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea th:text="${vacancy.description}" class="form-control" id="description" name="description" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="responsibility" class="form-label">Responsibility</label>
+                <textarea th:text="${vacancy.responsibility}" class="form-control" id="responsibility" name="responsibility" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="qualification" class="form-label">Qualification</label>
+                <textarea th:text="${vacancy.qualification}" class="form-control" id="qualification" name="qualification" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="locations" class="form-label">Locations</label>
+                <input th:value="${vacancy.locations}" type="text" class="form-control" id="locations" name="locations">
+            </div>
+
+            <div class="mb-3">
+                <label for="minSalary" class="form-label">Minimum Salary</label>
+                <input th:value="${vacancy.minSalary}" type="number" class="form-control" id="minSalary" name="minSalary">
+            </div>
+
+            <div class="mb-3">
+                <label for="maxSalary" class="form-label">Maximum Salary</label>
+                <input th:value="${vacancy.maxSalary}" type="number" class="form-control" id="maxSalary" name="maxSalary">
+            </div>
+
+            <div class="mb-3">
+                <label for="dateLine" class="form-label">Deadline</label>
+                <input th:value="${vacancy.dateLine}" type="date" class="form-control" id="dateLine" name="dateLine">
+            </div>
+
+            <!-- Select options -->
+
+            <div class="mb-3">
+                <label for="categoryId" class="form-label">Category</label>
+                <select class="form-select" id="categoryId" name="categoryId" required>
+                    <option selected disabled>Choose category</option>
+                    <option th:each="category : ${categories}" th:text="${category.name}" th:selected="${vacancy.categoryId == category.id}" th:value="1">IT</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="locationId" class="form-label">Location</label>
+                <select class="form-select" id="locationId" name="locationId" required>
+                    <option selected disabled>Choose location</option>
+                    <option th:each="location : ${locations}" th:text="${location.name}" th:selected="${vacancy.locationId == location.id}" th:value="1">Baku</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="jobTypeId" class="form-label">Job Type</label>
+                <select class="form-select" id="jobTypeId" name="jobTypeId" required>
+                    <option selected disabled>Choose job type</option>
+                    <option th:each="jobType : ${jobTypes}" th:text="${jobType.name}" th:selected="${vacancy.jobTypeId == jobType.id}" th:value="${jobType.id}">Full-time</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Vacancy</button>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

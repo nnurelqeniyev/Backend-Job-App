@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{dashboard/layout}"
+>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-2 text-gray-800">Tables</h1>
+    <p class="mb-4">DataTables is a third party plugin that is used to generate the demo table below.
+        For more information about DataTables, please visit the <a target="_blank"
+                                                                   href="https://datatables.net">official DataTables documentation</a>.</p>
+
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Başlıq</th>
+                        <th>Maaş</th>
+                        <th>Son Tarix</th>
+                        <th>İş Tipi</th>
+                        <th>Tənzimləmələr</th>
+                    </tr>
+                    </thead>
+                    <tfoot>
+                    <tr>
+                        <th>№</th>
+                        <th>Başlıq</th>
+                        <th>Maaş</th>
+                        <th>Son Tarix</th>
+                        <th>İş Tipi</th>
+                        <th>Tənzimləmələr</th>
+                    </tr>
+                    </tfoot>
+                    <tbody>
+                    <tr th:each="vacancy, i : ${vacancies}">
+                        <th th:text="${i.index+1}" scope="row">1</th>
+                        <td th:text="${vacancy.title}">title</td>
+                        <td th:text="${vacancy.minSalary+'-'+ vacancy.maxSalary}">minSalary - maxSalary</td>
+                        <td th:text="${vacancy.dateLine}">dateLine</td>
+                        <td th:text="${vacancy.jobType.name}">jobType</td>
+                        <td>
+                            <a class="btn btn-warning"
+                               th:href="@{'/dashboard/vacancy/update/' + ${vacancy.id}}">Update</a>
+                            <a class="btn btn-danger"
+                               th:href="@{'/dashboard/vacancy/delete/' + ${vacancy.id}}">Delete</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

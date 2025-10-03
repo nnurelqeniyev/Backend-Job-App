@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{dashboard/layout}"
+>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <form method="post">
+        <div class="card p-4" style="max-width: 400px; margin: auto;">
+            <h5>Are you sure to delete this vacancy?</h5>
+            <div class="d-flex justify-content-end">
+                <a th:href="@{/dashboard/vacancies}" class="btn btn-secondary me-2">Cancel</a>
+                <button type="submit" class="btn btn-danger">Delete</button>
+        </div>
+</div>
+</body>
+</html>
